@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HGlobal — Connecting Technology with Global Commerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===================== HGLOBAL — shared stylesheet ===================== */
+:root{
+  --navy-950:#060f22;
+  --navy-900:#0a1a35;
+  --navy-800:#0e2145;
+  --navy-700:#132a56;
+  --blue-600:#2f6fed;
+  --blue-500:#3f82ff;
+  --blue-100:#e7f0ff;
+  --blue-50:#f3f8ff;
+  --ink:#0c1730;
+  --slate-600:#5b6b8c;
+  --slate-400:#8b9bc0;
+  --line:#e4eaf5;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px -12px rgba(10,26,53,.18);
+  --shadow-lg:0 24px 60px -20px rgba(10,26,53,.35);
+  --maxw:1180px;
+  font-size:16px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Sora','Inter',sans-serif;
+  font-weight:700;
+  line-height:1.18;
+  letter-spacing:-.01em;
+  color:var(--navy-950);
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue-500);margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--blue-500);display:inline-block}
+.crumb{color:var(--slate-400);font-size:.88rem;margin-top:8px}
+.crumb a{color:var(--slate-400)}
+.crumb span{color:var(--white)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 26px;border-radius:9px;font-weight:600;font-size:.92rem;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--blue-600);color:#fff;box-shadow:0 12px 24px -10px rgba(47,111,237,.55)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(47,111,237,.65)}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-dark{background:var(--navy-900);color:#fff}
+.btn-dark:hover{transform:translateY(-2px)}
+.btn-block{width:100%}
+.btn-sm{padding:9px 16px;font-size:.82rem}
+.btn-whatsapp{background:#25D366;color:#fff}
+.btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(37,211,102,.6)}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,15,34,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:var(--maxw);margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;color:#fff}
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue-500),var(--blue-600));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;flex:none;
+}
+.brand-name{font-family:'Sora',sans-serif;font-weight:800;font-size:1.12rem;letter-spacing:.02em}
+.brand-tag{font-size:.62rem;letter-spacing:.16em;color:var(--slate-400);text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{color:rgba(255,255,255,.78);font-size:.92rem;font-weight:500;transition:color .15s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-toggle{display:none;flex-direction:column;gap:5px;width:26px}
+.nav-toggle span{height:2px;background:#fff;border-radius:2px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(63,130,255,.35), transparent 60%),
+    linear-gradient(180deg,var(--navy-950),var(--navy-900) 60%,var(--navy-800));
+  padding:64px 0 60px;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.5) 1px, transparent 1px),
+    radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.35) 1px, transparent 1px),
+    radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.3) 1px, transparent 1px),
+    radial-gradient(1px 1px at 90% 20%, rgba(255,255,255,.4) 1px, transparent 1px);
+  background-size:400px 400px;
+}
+.hero-inner{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:2.7rem;color:#fff;margin-bottom:18px}
+.hero h1 .accent{color:var(--blue-500)}
+.hero p{color:var(--slate-400);font-size:1.05rem;max-width:520px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-simple h1{font-size:2.3rem}
+.hero-simple{padding:52px 0 48px}
+.hero-simple p{color:var(--slate-400);max-width:640px;margin-top:14px}
+
+/* hero visual (svg illustration blocks, no external images needed) */
+.hero-visual{position:relative;height:340px}
+.hero-visual svg{width:100%;height:100%}
+
+/* ---------- sections ---------- */
+section{padding:76px 0}
+.section-head{max-width:640px;margin-bottom:44px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:2rem}
+.section-head p{color:var(--slate-600);margin-top:12px;font-size:1.02rem}
+.bg-tint{background:var(--blue-50)}
+.bg-navy{background:var(--navy-900);color:#fff}
+.bg-navy h2,.bg-navy h3,.bg-navy h4{color:#fff}
+
+/* ---------- divisions / cards grids ---------- */
+.grid{display:grid;gap:24px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+
+.tile{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px 24px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.tile-icon{
+  width:52px;height:52px;border-radius:12px;background:var(--blue-100);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;flex:none;
+}
+.tile-icon svg{width:24px;height:24px;stroke:var(--blue-600)}
+.tile h3{font-size:1.08rem;margin-bottom:8px}
+.tile p{color:var(--slate-600);font-size:.92rem;margin-bottom:14px}
+.tile-link{font-size:.86rem;font-weight:700;color:var(--blue-600);display:inline-flex;align-items:center;gap:6px}
+.tile-link svg{width:14px;height:14px}
+
+/* service row style (icon left) */
+.row-card{
+  display:flex;gap:18px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);
+  transition:box-shadow .18s ease,border-color .18s ease;
+}
+.row-card:hover{box-shadow:var(--shadow);border-color:transparent}
+.row-icon{width:46px;height:46px;border-radius:10px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;flex:none}
+.row-icon svg{width:22px;height:22px;stroke:var(--blue-600)}
+.row-card h3{font-size:1rem;margin-bottom:6px}
+.row-card p{color:var(--slate-600);font-size:.88rem;margin-bottom:8px}
+
+/* ---------- stats ---------- */
+.stats{background:var(--navy-950);color:#fff;padding:40px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat b{display:block;font-family:'Sora',sans-serif;font-size:2rem;color:#fff}
+.stat span{color:var(--slate-400);font-size:.86rem}
+
+/* ---------- timeline (journey) ---------- */
+.timeline{display:flex;justify-content:space-between;position:relative;gap:12px}
+.timeline::before{content:"";position:absolute;top:11px;left:0;right:0;height:2px;background:var(--line)}
+.tl-item{flex:1;text-align:center;position:relative}
+.tl-dot{width:22px;height:22px;border-radius:50%;background:var(--blue-600);border:4px solid var(--blue-100);margin:0 auto 14px;position:relative;z-index:1}
+.tl-item b{display:block;color:var(--blue-600);font-size:.85rem;margin-bottom:4px}
+.tl-item span{font-size:.86rem;color:var(--slate-600)}
+
+/* ---------- values / why choose ---------- */
+.value-row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.value-item{text-align:center}
+.value-item .row-icon{margin:0 auto 14px}
+.value-item h4{font-size:.95rem;margin-bottom:6px}
+.value-item p{font-size:.84rem;color:var(--slate-600)}
+
+/* ---------- testimonial ---------- */
+.testi{background:var(--blue-50);border-radius:var(--radius);padding:34px;max-width:720px}
+.testi p{font-size:1.08rem;color:var(--navy-900);font-style:italic;margin-bottom:16px}
+.testi b{font-size:.9rem}
+.testi span{font-size:.82rem;color:var(--slate-600)}
+
+/* ---------- product tabs ---------- */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab-btn{padding:9px 18px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--slate-600)}
+.tab-btn.active{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.category-block{margin-bottom:48px}
+.category-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.category-head h3{font-size:1.15rem}
+.category-head a{font-size:.85rem;font-weight:700;color:var(--blue-600)}
+.prod-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .18s,transform .18s}
+.prod-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.prod-thumb{height:130px;display:flex;align-items:center;justify-content:center;background:var(--blue-50)}
+.prod-thumb svg{width:46px;height:46px;stroke:var(--blue-600)}
+.prod-card .pc-body{padding:16px}
+.prod-card h4{font-size:.92rem;margin-bottom:3px}
+.prod-card p{font-size:.78rem;color:var(--slate-600)}
+
+/* ---------- research areas ---------- */
+.pub-card{border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.pub-card h4{font-size:.94rem;margin-bottom:6px}
+.pub-card span{font-size:.78rem;color:var(--slate-400)}
+
+/* ---------- trade why-partner list ---------- */
+.check-list li{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;font-size:.94rem;color:var(--navy-900)}
+.check-list svg{width:19px;height:19px;stroke:#16a34a;flex:none;margin-top:2px}
+
+/* ---------- contact page ---------- */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.05fr .8fr;gap:28px;align-items:start}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.contact-info-item{display:flex;gap:14px;margin-bottom:22px}
+.contact-info-item:last-child{margin-bottom:0}
+.ci-icon{width:44px;height:44px;border-radius:10px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;flex:none}
+.ci-icon svg{width:20px;height:20px;stroke:var(--blue-600)}
+.contact-info-item h4{font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;color:var(--slate-400);margin-bottom:4px}
+.contact-info-item p,.contact-info-item a{font-size:.98rem;font-weight:600;color:var(--navy-900)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.82rem;font-weight:600;color:var(--slate-600);margin-bottom:6px}
+.field input,.field textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:.92rem;
+  background:var(--blue-50);
+}
+.field textarea{resize:vertical;min-height:110px}
+.field input:focus,.field textarea:focus{outline:2px solid var(--blue-500);outline-offset:1px;background:#fff}
+.form-note{font-size:.8rem;color:var(--slate-600);margin-top:10px}
+.map-embed{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);height:230px}
+.map-embed iframe{width:100%;height:100%;border:0}
+.social-row{display:flex;gap:10px;margin-top:16px}
+.social-row a{
+  width:38px;height:38px;border-radius:9px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+.social-row a:hover{background:var(--blue-600)}
+.social-row a:hover svg{stroke:#fff}
+.social-row svg{width:17px;height:17px;stroke:var(--blue-600)}
+
+/* ---------- CTA banner ---------- */
+.cta-banner{
+  background:linear-gradient(120deg,var(--navy-950),var(--navy-800));
+  color:#fff;border-radius:20px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.cta-banner h3{color:#fff;font-size:1.5rem;margin-bottom:8px}
+.cta-banner p{color:var(--slate-400)}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--navy-950);color:var(--slate-400);padding:56px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand p{margin-top:14px;font-size:.88rem;line-height:1.7}
+.footer-col h4{color:#fff;font-size:.86rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.footer-col ul li{margin-bottom:10px}
+.footer-col a{font-size:.88rem;color:var(--slate-400);transition:color .15s}
+.footer-col a:hover{color:#fff}
+.footer-contact li{display:flex;gap:9px;font-size:.88rem;margin-bottom:12px;align-items:flex-start}
+.footer-contact svg{width:16px;height:16px;stroke:var(--blue-500);margin-top:2px;flex:none}
+.footer-social{display:flex;gap:10px;margin-top:16px}
+.footer-social a{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
+.footer-social a:hover{background:var(--blue-600)}
+.footer-social svg{width:15px;height:15px;stroke:#fff}
+.footer-bottom{padding:20px 0;text-align:center;font-size:.82rem}
+
+/* ---------- floating whatsapp button ---------- */
+.wa-float{
+  position:fixed;bottom:24px;right:24px;z-index:300;
+  width:58px;height:58px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px -8px rgba(37,211,102,.6);
+  transition:transform .15s ease;
+}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .value-row{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:26px}
+}
+@media (max-width:720px){
+  .nav-links{
+    position:fixed;top:73px;left:0;right:0;bottom:0;background:var(--navy-950);
+    flex-direction:column;padding:30px 28px;gap:22px;transform:translateX(-100%);
+    transition:transform .25s ease;overflow-y:auto;
+  }
+  .nav-links.open{transform:translateX(0)}
+  .nav-toggle{display:flex}
+  .nav-right .btn-outline{display:none}
+  .hero h1{font-size:2rem}
+  .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
+  .value-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-banner{flex-direction:column;text-align:center}
+  section{padding:56px 0}
+}
+
+.page[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="#home" data-page="home" class="brand">
+      <span class="brand-mark">H</span>
+      <span>
+        <span class="brand-name">HGLOBAL</span><br>
+        <span class="brand-tag">Innovate · Research · Grow</span>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home" data-page="home" class="active">Home</a></li>
+      <li><a href="#about" data-page="about">About Us</a></li>
+      <li><a href="#services" data-page="services">Services</a></li>
+      <li><a href="#products" data-page="products">Products</a></li>
+      <li><a href="#research" data-page="research">Research</a></li>
+      <li><a href="#trade" data-page="trade">Trade</a></li>
+      <li><a href="#contact" data-page="contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#" class="btn btn-primary btn-sm js-wa" data-msg="Hello HGlobal, I'd like to get a quote.">Get a Quote</a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<div class="page" id="page-home">
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Innovate · Research · Grow</p>
+        <h1>Connecting Technology<br>with <span class="accent">Global Commerce</span></h1>
+        <p>HGlobal develops core software products, conducts impactful research, and facilitates international trade with a strong focus on precision-crafted software, quality goods, and drive-built trust. We deliver solutions and products that create value, build trust, and drive growth worldwide.</p>
+        <div class="hero-cta">
+          <a href="#services" data-page="services" class="btn btn-primary">Explore Our Services →</a>
+          <a href="#products" data-page="products" class="btn btn-outline">View Our Products</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="170" r="150" stroke="rgba(63,130,255,.25)" stroke-width="1.5"/>
+          <circle cx="200" cy="170" r="110" stroke="rgba(63,130,255,.18)" stroke-width="1.5"/>
+          <g transform="translate(60,60)">
+            <rect x="0" y="70" width="90" height="90" rx="12" fill="#0e2145" stroke="#3f82ff" stroke-width="1.5"/>
+            <path d="M18 105h54M18 120h54M18 135h30" stroke="#3f82ff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(200,20)">
+            <rect x="0" y="0" width="90" height="90" rx="12" fill="#132a56" stroke="#3f82ff" stroke-width="1.5"/>
+            <path d="M45 22v46M22 45h46" stroke="#3f82ff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(60,180)">
+            <rect x="0" y="0" width="90" height="90" rx="12" fill="#132a56" stroke="#3f82ff" stroke-width="1.5"/>
+            <circle cx="45" cy="45" r="24" stroke="#3f82ff" stroke-width="3"/>
+            <circle cx="45" cy="45" r="6" fill="#3f82ff"/>
+          </g>
+          <g transform="translate(220,190)">
+            <rect x="0" y="0" width="90" height="90" rx="12" fill="#0e2145" stroke="#3f82ff" stroke-width="1.5"/>
+            <path d="M20 60 L45 20 L70 60 Z" stroke="#3f82ff" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2>Our Business Divisions</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="tile">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Software Development</h3>
+        <p>Custom software, web &amp; mobile apps built to scale your business.</p>
+        <a href="#services" data-page="services" class="tile-link">Learn More →</a>
+      </div>
+      <div class="tile">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6l-6 10a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-10V2"/><path d="M9 2h6"/><path d="M8.5 12h7"/></svg>
+        </div>
+        <h3>Research &amp; Innovation</h3>
+        <p>Advanced research and innovation for real-world impact.</p>
+        <a href="#research" data-page="research" class="tile-link">Learn More →</a>
+      </div>
+      <div class="tile">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        </div>
+        <h3>Web &amp; Applications</h3>
+        <p>Modern, responsive and secure web solutions for every need.</p>
+        <a href="#products" data-page="products" class="tile-link">Learn More →</a>
+      </div>
+      <div class="tile">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+        </div>
+        <h3>Clothing Exports</h3>
+        <p>High-quality garment exported worldwide with reliability.</p>
+        <a href="#trade" data-page="trade" class="tile-link">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-tint">
+  <div class="wrap">
+    <div class="section-head" style="display:flex;align-items:baseline;justify-content:space-between;max-width:none">
+      <div>
+        <p class="eyebrow">Portfolio</p>
+        <h2>Featured Projects &amp; Products</h2>
+      </div>
+      <a href="#products" data-page="products" class="tile-link">View All →</a>
+    </div>
+    <div class="grid grid-4">
+      <div class="prod-card">
+        <div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <div class="pc-body"><h4>Business Dashboard</h4><p>Web application</p></div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="pc-body"><h4>E-Commerce Platform</h4><p>Web application</p></div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <div class="pc-body"><h4>AI Research Project</h4><p>Research</p></div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div>
+        <div class="pc-body"><h4>Premium Men's Wear</h4><p>Clothing export</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>5+</b><span>Years of Excellence</span></div>
+    <div class="stat"><b>150+</b><span>Happy Clients</span></div>
+    <div class="stat"><b>200+</b><span>Projects Completed</span></div>
+    <div class="stat"><b>30+</b><span>Countries Served</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What our clients say</p>
+    <div class="testi">
+      <p>"HGlobal delivered an excellent solution that transformed our business. Their professionalism and commitment to quality are outstanding."</p>
+      <b>Sarah Adan</b><br><span>CEO, TechWave</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-banner">
+      <div>
+        <h3>Ready to work with HGlobal?</h3>
+        <p>Reach us on WhatsApp or email — we typically reply within a few hours.</p>
+      </div>
+      <div class="hero-cta">
+        <a href="#" class="btn btn-whatsapp js-wa" data-msg="Hello HGlobal, I'd like to get a quote.">Chat on WhatsApp</a>
+        <a href="#" class="btn btn-outline js-mail" data-subject="Inquiry from HGlobal website">Email Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-about" hidden>
+<section class="hero hero-simple">
+  <div class="wrap hero-inner">
+    <h1>About HGlobal</h1>
+    <p class="crumb"><a href="#home" data-page="home">Home</a> / <span>About Us</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="hero-grid" style="align-items:flex-start">
+      <div>
+        <p class="eyebrow">Who we are</p>
+        <p style="color:var(--slate-600);font-size:1.05rem;margin-bottom:20px">HGlobal is a forward-thinking company specializing in software development, research, and international trade. We combine technology, innovation, and global relationships to deliver value and build lasting partnerships.</p>
+        <div class="grid grid-3">
+          <div class="row-card" style="flex-direction:column;gap:12px">
+            <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <h3>Our Mission</h3>
+            <p>Deliver innovative solutions that create real value.</p>
+          </div>
+          <div class="row-card" style="flex-direction:column;gap:12px">
+            <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Our Vision</h3>
+            <p>To be a global leader in technology, research, and trade.</p>
+          </div>
+          <div class="row-card" style="flex-direction:column;gap:12px">
+            <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7z"/></svg></div>
+            <h3>Our Values</h3>
+            <p>Integrity, innovation, quality and customer success.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" style="height:300px">
+        <svg viewBox="0 0 300 300" fill="none">
+          <rect x="60" y="30" width="160" height="240" rx="6" fill="#0e2145" stroke="#3f82ff" stroke-width="1.5"/>
+          <g stroke="#3f82ff" stroke-width="1.3">
+            <line x1="80" y1="55" x2="80" y2="245"/><line x1="105" y1="55" x2="105" y2="245"/>
+            <line x1="130" y1="55" x2="130" y2="245"/><line x1="155" y1="55" x2="155" y2="245"/>
+            <line x1="180" y1="55" x2="180" y2="245"/><line x1="200" y1="55" x2="200" y2="245"/>
+          </g>
+          <circle cx="140" cy="150" r="34" fill="#2f6fed"/>
+          <text x="140" y="160" text-anchor="middle" font-family="Sora" font-size="26" fill="#fff" font-weight="800">H</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-tint">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Our story</p>
+      <h2>Founded to Bridge Technology and Global Business</h2>
+      <p>HGlobal has grown into a trusted partner for businesses and organizations worldwide. We empower our clients through cutting-edge solutions, impactful research, and reliable trade services.</p>
+    </div>
+    <div class="value-row">
+      <div class="value-item">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg></div>
+        <h4>Customer Focused</h4>
+        <p>We put our clients first.</p>
+      </div>
+      <div class="value-item">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 2z"/></svg></div>
+        <h4>Innovation Driven</h4>
+        <p>We embrace new ideas.</p>
+      </div>
+      <div class="value-item">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h4>Quality Assured</h4>
+        <p>We deliver excellence.</p>
+      </div>
+      <div class="value-item">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></div>
+        <h4>Global Reach</h4>
+        <p>We operate worldwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Milestones</p>
+      <h2>Our Journey</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><b>2019</b><span>Company founded</span></div>
+      <div class="tl-item"><div class="tl-dot"></div><b>2020</b><span>Expanded software development</span></div>
+      <div class="tl-item"><div class="tl-dot"></div><b>2021</b><span>Research &amp; Innovation division launched</span></div>
+      <div class="tl-item"><div class="tl-dot"></div><b>2022</b><span>Global trade operations started</span></div>
+      <div class="tl-item"><div class="tl-dot"></div><b>2023+</b><span>Growing partnerships worldwide</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-services" hidden>
+<section class="hero hero-simple">
+  <div class="wrap hero-inner">
+    <h1>Our Services</h1>
+    <p class="crumb"><a href="#home" data-page="home">Home</a> / <span>Services</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What we offer</p>
+      <h2>End-to-end services in technology, research and trade</h2>
+      <p>We provide end-to-end services in technology, research, and global trade to help businesses grow and succeed.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="row-card">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div><h3>Software Development</h3><p>Custom software solutions tailored to your business needs.</p><a href="#" class="tile-link">Learn More →</a></div>
+      </div>
+      <div class="row-card">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <div><h3>AI &amp; Machine Learning</h3><p>Intelligent solutions using ML/AI to drive innovation.</p><a href="#" class="tile-link">Learn More →</a></div>
+      </div>
+      <div class="row-card">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <div><h3>Web Applications</h3><p>Responsive, scalable, and secure web applications.</p><a href="#" class="tile-link">Learn More →</a></div>
+      </div>
+      <div class="row-card">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+        <div><h3>Cloud Solutions</h3><p>Scalable cloud infrastructure for performance and growth.</p><a href="#" class="tile-link">Learn More →</a></div>
+      </div>
+      <div class="row-card">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div><h3>Mobile Applications</h3><p>iOS &amp; Android apps that reach your customers everywhere.</p><a href="#" class="tile-link">Learn More →</a></div>
+      </div>
+      <div class="row-card">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div><h3>IT Consulting</h3><p>Strategic IT consulting to optimize your business.</p><a href="#" class="tile-link">Learn More →</a></div>
+      </div>
+      <div class="row-card">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
+        <div><h3>UI/UX Design</h3><p>Beautiful, user-friendly designs that deliver great experiences.</p><a href="#" class="tile-link">Learn More →</a></div>
+      </div>
+      <div class="row-card">
+        <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div><h3>Research &amp; Development</h3><p>Innovative research to solve real-world challenges.</p><a href="#research" data-page="research" class="tile-link">Learn More →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-navy">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Why hgLobal</p>
+      <h2>Why Choose Us</h2>
+    </div>
+    <div class="value-row">
+      <div class="value-item">
+        <div class="row-icon" style="background:rgba(63,130,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#3f82ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg></div>
+        <h4 style="color:#fff">Experienced Professionals</h4>
+        <p style="color:var(--slate-400)">A skilled, dedicated team.</p>
+      </div>
+      <div class="value-item">
+        <div class="row-icon" style="background:rgba(63,130,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#3f82ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h4 style="color:#fff">On-Time Delivery</h4>
+        <p style="color:var(--slate-400)">We respect your deadlines.</p>
+      </div>
+      <div class="value-item">
+        <div class="row-icon" style="background:rgba(63,130,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#3f82ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg></div>
+        <h4 style="color:#fff">Cutting-Edge Technology</h4>
+        <p style="color:var(--slate-400)">We use modern tools &amp; stacks.</p>
+      </div>
+      <div class="value-item">
+        <div class="row-icon" style="background:rgba(63,130,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#3f82ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h4 style="color:#fff">Customer Satisfaction</h4>
+        <p style="color:var(--slate-400)">Your success is our goal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-products" hidden>
+<section class="hero hero-simple">
+  <div class="wrap hero-inner">
+    <h1>Our Products</h1>
+    <p class="crumb"><a href="#home" data-page="home">Home</a> / <span>Products</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p style="color:var(--slate-600);max-width:600px;margin-bottom:26px">Explore our wide range of software products, web applications, research projects, and premium clothing exports.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-cat="all">All</button>
+      <button class="tab-btn" data-cat="software">Software Products</button>
+      <button class="tab-btn" data-cat="web">Web Applications</button>
+      <button class="tab-btn" data-cat="research">Research Projects</button>
+      <button class="tab-btn" data-cat="clothing">Clothing Exports</button>
+    </div>
+
+    <div class="category-block" data-cat="software">
+      <div class="category-head"><h3>Software Products</h3><a href="#" class="tile-link">View All →</a></div>
+      <div class="grid grid-4">
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><div class="pc-body"><h4>ERP System</h4><p>Complete business management solution</p></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg></div><div class="pc-body"><h4>HR Management</h4><p>Streamline HR and employee processes</p></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="pc-body"><h4>Inventory System</h4><p>Smart inventory and stock control</p></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="pc-body"><h4>POS System</h4><p>Point of sale made simple</p></div></div>
+      </div>
+    </div>
+
+    <div class="category-block" data-cat="web">
+      <div class="category-head"><h3>Web Applications</h3><a href="#" class="tile-link">View All →</a></div>
+      <div class="grid grid-4">
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="pc-body"><h4>E-Commerce Platform</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div><div class="pc-body"><h4>Business Website</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg></div><div class="pc-body"><h4>Client Portal</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="pc-body"><h4>Booking System</h4></div></div>
+      </div>
+    </div>
+
+    <div class="category-block" data-cat="research">
+      <div class="category-head"><h3>Research Projects</h3><a href="#research" data-page="research" class="tile-link">View All →</a></div>
+      <div class="grid grid-4">
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6l-6 10a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-10V2"/></svg></div><div class="pc-body"><h4>AI in Healthcare Research</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="10" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div><div class="pc-body"><h4>IoT Smart Monitoring</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7z"/></svg></div><div class="pc-body"><h4>Cybersecurity Analysis</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg></div><div class="pc-body"><h4>Data Analytics Platform</h4></div></div>
+      </div>
+    </div>
+
+    <div class="category-block" data-cat="clothing">
+      <div class="category-head"><h3>Clothing Exports</h3><a href="#trade" data-page="trade" class="tile-link">View All →</a></div>
+      <div class="grid grid-4">
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="pc-body"><h4>Men's Wear</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="pc-body"><h4>Women's Wear</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="pc-body"><h4>Kids Wear</h4></div></div>
+        <div class="prod-card"><div class="prod-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="pc-body"><h4>Sportswear</h4></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-research" hidden>
+<section class="hero hero-simple">
+  <div class="wrap hero-inner">
+    <h1>Research &amp; Innovation</h1>
+    <p class="crumb"><a href="#home" data-page="home">Home</a> / <span>Research</span></p>
+    <p>We conduct high-impact research to address real-world problems and advance technology.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Focus areas</p><h2>Research Areas</h2></div>
+    <div class="grid grid-3">
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3>Artificial Intelligence &amp; Machine Learning</h3></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="10" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div><h3>Internet of Things (IoT)</h3></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7z"/></svg></div><h3>Cybersecurity &amp; Privacy</h3></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Healthcare Technology</h3></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg></div><h3>Data Science &amp; Analytics</h3></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="7" height="7" rx="1"/><rect x="14" y="11" width="7" height="7" rx="1"/><rect x="8.5" y="2" width="7" height="7" rx="1"/><path d="M12 9v2M6.5 11V7M17.5 11V7"/></svg></div><h3>Blockchain Technology</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-tint">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start">
+      <div>
+        <h3 style="margin-bottom:18px">Ongoing Projects</h3>
+        <div class="pub-card" style="margin-bottom:14px"><h4>AI-Based Disease Diagnosis System</h4><span>Using deep learning for early disease detection</span></div>
+        <div class="pub-card" style="margin-bottom:14px"><h4>Smart IoT System for Environmental Monitoring</h4><span>Real-time monitoring and analytics</span></div>
+        <div class="pub-card"><h4>Blockchain for Supply Chain Transparency</h4><span>Ensuring security and authenticity</span></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:18px">Recent Publications</h3>
+        <div class="pub-card" style="margin-bottom:14px"><h4>Deep Learning for Medical Image Analysis</h4><span>Journal of AI Research, 2024</span></div>
+        <div class="pub-card" style="margin-bottom:14px"><h4>IoT Security: Challenges and Solutions</h4><span>International Journal of IoT, 2024</span></div>
+        <div class="pub-card"><h4>Data Analytics for Business Intelligence</h4><span>Journal of Data Science, 2024</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>50+</b><span>Research Papers</span></div>
+    <div class="stat"><b>25+</b><span>Projects Completed</span></div>
+    <div class="stat"><b>15+</b><span>Ongoing Projects</span></div>
+    <div class="stat"><b>10+</b><span>Research Partners</span></div>
+  </div>
+</div>
+</div>
+
+<div class="page" id="page-trade" hidden>
+<section class="hero hero-simple">
+  <div class="wrap hero-inner">
+    <h1>Global Trade</h1>
+    <p class="crumb"><a href="#home" data-page="home">Home</a> / <span>Trade</span></p>
+    <p>We connect global markets by delivering quality products with reliability, transparency, and professionalism.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">What we do</p><h2>Our Trade Services</h2></div>
+    <div class="grid grid-3">
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2M3 8l9 6 9-6M3 8v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8"/></svg></div><h3>Import &amp; Export</h3><p>Global import and export of quality goods.</p></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h3>Global Sourcing</h3><p>Find the best products from trusted sources.</p></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Supply Chain</h3><p>Efficient supply chain management.</p></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Logistics &amp; Shipping</h3><p>Safe and on-time delivery worldwide.</p></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><h3>OEM Manufacturing</h3><p>Custom manufacturing as per your needs.</p></div>
+      <div class="tile"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Trade Consultancy</h3><p>Expert advice for your international trade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-tint">
+  <div class="wrap hero-grid" style="align-items:center">
+    <div>
+      <p class="eyebrow">Why partner with us</p>
+      <h2 style="margin-bottom:22px">A trusted trade partner across borders</h2>
+      <ul class="check-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Strong global network and trusted partners</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Competitive pricing and premium quality</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Reliable logistics and on-time delivery</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Transparent communication</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Long-term relationships and support</li>
+      </ul>
+    </div>
+    <div style="border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)">
+      <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="340" fill="#0e2145"/>
+        <rect y="230" width="500" height="110" fill="#0a1a35"/>
+        <g>
+          <rect x="40" y="150" width="60" height="60" fill="#3f82ff"/>
+          <rect x="105" y="150" width="60" height="60" fill="#2f6fed"/>
+          <rect x="170" y="150" width="60" height="60" fill="#3f82ff"/>
+          <rect x="40" y="90" width="60" height="55" fill="#2f6fed"/>
+          <rect x="105" y="90" width="60" height="55" fill="#3f82ff"/>
+        </g>
+        <rect x="230" y="190" width="230" height="20" fill="#132a56"/>
+        <circle cx="270" cy="240" r="16" fill="#0a1a35" stroke="#3f82ff" stroke-width="3"/>
+        <circle cx="420" cy="240" r="16" fill="#0a1a35" stroke="#3f82ff" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-contact" hidden>
+<section class="hero hero-simple">
+  <div class="wrap hero-inner">
+    <div class="hero-grid" style="align-items:center">
+      <div>
+        <h1>Contact Us</h1>
+        <p class="crumb"><a href="#home" data-page="home">Home</a> / <span>Contact</span></p>
+        <p>We'd love to hear from you. Get in touch with us for any inquiries or collaborations.</p>
+      </div>
+      <div style="display:flex;gap:14px;justify-content:flex-end">
+        <a href="#" class="btn-outline btn" style="border-radius:12px;padding:16px" aria-label="Call" title="Call us"
+           href="tel:+252907144517">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <a class="btn-outline btn js-mail" data-subject="Inquiry from HGlobal website" style="border-radius:12px;padding:16px" aria-label="Email" title="Email us" href="#">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
+        </a>
+        <a class="btn-outline btn" style="border-radius:12px;padding:16px" aria-label="Location" title="Garowe, Somalia" href="https://www.openstreetmap.org/?mlat=8.4054&mlon=48.4845#map=13/8.4054/48.4845" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <!-- Contact info -->
+      <div class="contact-card">
+        <h3 style="margin-bottom:20px">Contact Information</h3>
+        <div class="contact-info-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div>
+            <h4>Phone / WhatsApp</h4>
+            <a href="https://wa.me/252907144517" target="_blank" rel="noopener">+252 90 714 4517</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:hgobal221@gmail.com">hgobal221@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <h4>Address</h4>
+            <p>Garowe, Puntland, Somalia</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div>
+            <h4>Working Hours</h4>
+            <p style="font-weight:600">Sunday – Thursday</p>
+            <p style="font-weight:400;color:var(--slate-600);font-size:.86rem">9:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-card">
+        <h3 style="margin-bottom:6px">Send Us a Message</h3>
+        <p style="color:var(--slate-600);font-size:.9rem;margin-bottom:20px">Fill in the form and choose how you'd like to send it — WhatsApp gets the fastest reply.</p>
+        <form id="contact-form">
+          <div class="grid grid-2" style="gap:16px">
+            <div class="field"><label for="name">Your Name</label><input type="text" id="name" name="name" required></div>
+            <div class="field"><label for="email">Your Email</label><input type="email" id="email" name="email"></div>
+          </div>
+          <div class="field"><label for="subject">Subject</label><input type="text" id="subject" name="subject"></div>
+          <div class="field"><label for="message">Your Message</label><textarea id="message" name="message" required></textarea></div>
+          <div class="grid grid-2" style="gap:12px">
+            <button id="send-whatsapp" class="btn btn-whatsapp btn-block" type="button">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="#fff"><path d="M17.6 6.3A8.86 8.86 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 8.9-8.9c0-2.4-.9-4.6-2.6-6.3zM12 19.3c-1.4 0-2.7-.4-3.9-1.1l-2.9.9.9-2.8A7.2 7.2 0 1 1 12 19.3z"/></svg>
+              Send via WhatsApp
+            </button>
+            <button id="send-email" class="btn btn-dark btn-block" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+              Send via Email
+            </button>
+          </div>
+          <p class="form-note">Clicking a button opens WhatsApp or your email app with your message pre-filled — nothing is sent from our server.</p>
+        </form>
+      </div>
+
+      <!-- Find us -->
+      <div>
+        <div class="contact-card" style="margin-bottom:20px">
+          <h4 style="margin-bottom:14px;text-transform:none;color:var(--navy-900);font-size:1rem;letter-spacing:0">Find Us</h4>
+          <div class="map-embed">
+            <iframe title="HGlobal office location, Garowe, Somalia" loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=48.44%2C8.38%2C48.53%2C8.43&layer=mapnik&marker=8.4054%2C48.4845"></iframe>
+          </div>
+          <p class="form-note"><a href="https://www.openstreetmap.org/?mlat=8.4054&mlon=48.4845#map=14/8.4054/48.4845" target="_blank" rel="noopener" style="color:var(--blue-600);font-weight:600">Open larger map →</a></p>
+        </div>
+        <div class="contact-card">
+          <h4 style="margin-bottom:10px;text-transform:none;color:var(--navy-900);font-size:1rem;letter-spacing:0">Follow Us</h4>
+          <div class="social-row">
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v1.5A5.9 5.9 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 6.2a2.8 2.8 0 0 0-2-2C18.9 3.7 12 3.7 12 3.7s-6.9 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.8 2.8 2.8 0 0 0 2 2c1.6.5 8.5.5 8.5.5s6.9 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.8z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="site-footer" id="site-footer">
+<div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand" style="color:#fff">
+        <span class="brand-mark">H</span>
+        <span><span class="brand-name">HGLOBAL</span><br><span class="brand-tag">Innovate · Research · Grow</span></span>
+      </div>
+      <p>Connecting technology with global commerce through software, research and international trade.</p>
+      <div class="footer-social">
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v1.5A5.9 5.9 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home" data-page="home">Home</a></li>
+        <li><a href="#about" data-page="about">About Us</a></li>
+        <li><a href="#services" data-page="services">Services</a></li>
+        <li><a href="#products" data-page="products">Products</a></li>
+        <li><a href="#research" data-page="research">Research</a></li>
+        <li><a href="#trade" data-page="trade">Trade</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#services" data-page="services">Software Development</a></li>
+        <li><a href="#services" data-page="services">Web &amp; Mobile Apps</a></li>
+        <li><a href="#research" data-page="research">Research &amp; Innovation</a></li>
+        <li><a href="#products" data-page="products">Clothing Exports</a></li>
+        <li><a href="#trade" data-page="trade">Global Trade</a></li>
+        <li><a href="#trade" data-page="trade">Consulting</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul class="footer-contact">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg><a href="https://wa.me/252907144517" target="_blank" rel="noopener">+252 90 714 4517</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg><a href="mailto:hgobal221@gmail.com">hgobal221@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Garowe, Puntland, Somalia</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">© <span class="js-year"></span> HGlobal. All rights reserved.</div>
+</footer>
+
+<a href="#" class="wa-float js-wa" data-msg="Hello HGlobal, I'd like to get a quote." aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.6 6.3A8.86 8.86 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 8.9-8.9c0-2.4-.9-4.6-2.6-6.3zM12 19.3c-1.4 0-2.7-.4-3.9-1.1l-.3-.2-2.6.8.8-2.5-.2-.3A7.2 7.2 0 1 1 19.2 12 7.2 7.2 0 0 1 12 19.3zm4-5.4c-.2-.1-1.3-.6-1.5-.7s-.4-.1-.5.1-.5.7-.7.8-.3.2-.5.1a5.9 5.9 0 0 1-1.7-1.1 6.6 6.6 0 0 1-1.2-1.5c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.1-.2.2-.4a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7s-.4-.4-.5-.4h-.4a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.7 4.7 0 0 0 1 2.5 10.6 10.6 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5a3.3 3.3 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c-.1-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+// ===================== HGLOBAL — shared script =====================
+const WHATSAPP_NUMBER = "252907144517"; // no + or leading zeros, per wa.me spec
+const CONTACT_EMAIL = "hgobal221@gmail.com";
+
+function waLink(message){
+  const text = message ? `?text=${encodeURIComponent(message)}` : "";
+  return `https://wa.me/${WHATSAPP_NUMBER}${text}`;
+}
+function mailLink(subject, body){
+  const params = [];
+  if(subject) params.push(`subject=${encodeURIComponent(subject)}`);
+  if(body) params.push(`body=${encodeURIComponent(body)}`);
+  return `mailto:${CONTACT_EMAIL}${params.length ? "?" + params.join("&") : ""}`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // mobile nav toggle
+  const toggle = document.querySelector(".nav-toggle");
+  const links = document.querySelector(".nav-links");
+  if(toggle && links){
+    toggle.addEventListener("click", () => links.classList.toggle("open"));
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+  }
+
+  // footer year
+  document.querySelectorAll(".js-year").forEach(el => el.textContent = new Date().getFullYear());
+
+  // generic quote / whatsapp quick buttons: <a class="js-wa" data-msg="...">
+  document.querySelectorAll(".js-wa").forEach(el => {
+    el.setAttribute("href", waLink(el.dataset.msg || "Hello HGlobal, I'd like to get a quote."));
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener");
+  });
+  document.querySelectorAll(".js-mail").forEach(el => {
+    el.setAttribute("href", mailLink(el.dataset.subject || "Inquiry from HGlobal website", ""));
+  });
+
+  // contact form -> routes to WhatsApp or Email
+  const form = document.getElementById("contact-form");
+  if(form){
+    const buildMessage = () => {
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const subject = form.subject.value.trim();
+      const message = form.message.value.trim();
+      return `New inquiry from HGlobal website%0A%0AName: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}%0ASubject: ${encodeURIComponent(subject)}%0AMessage: ${encodeURIComponent(message)}`
+        .replace(/%0A/g, "\n");
+    };
+
+    document.getElementById("send-whatsapp").addEventListener("click", (e) => {
+      e.preventDefault();
+      if(!form.name.value || !form.message.value){
+        form.reportValidity();
+        return;
+      }
+      window.open(waLink(buildMessage()), "_blank", "noopener");
+    });
+
+    document.getElementById("send-email").addEventListener("click", (e) => {
+      e.preventDefault();
+      if(!form.name.value || !form.message.value){
+        form.reportValidity();
+        return;
+      }
+      const subject = form.subject.value.trim() || "Inquiry from HGlobal website";
+      window.location.href = mailLink(subject, buildMessage());
+    });
+  }
+
+  // product tabs filter (Products page)
+  const tabs = document.querySelectorAll(".tab-btn");
+  if(tabs.length){
+    const blocks = document.querySelectorAll(".category-block");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const cat = tab.dataset.cat;
+        blocks.forEach(b => {
+          b.style.display = (cat === "all" || b.dataset.cat === cat) ? "" : "none";
+        });
+      });
+    });
+  }
+});
+
+
+
+// ===================== HGLOBAL — single-page router =====================
+document.addEventListener("DOMContentLoaded", () => {
+  const pages = document.querySelectorAll(".page");
+
+  function showPage(key){
+    if(!document.getElementById("page-" + key)) key = "home";
+    pages.forEach(p => p.hidden = (p.id !== "page-" + key));
+    document.querySelectorAll(".nav-links a[data-page]").forEach(a => a.classList.toggle("active", a.dataset.page === key));
+    window.scrollTo(0, 0);
+  }
+
+  function routeFromHash(){
+    const key = (location.hash || "#home").replace("#","");
+    showPage(key);
+  }
+
+  document.querySelectorAll('a[data-page]').forEach(a => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const key = a.dataset.page;
+      history.pushState(null, "", "#" + key);
+      showPage(key);
+      document.querySelector(".nav-links")?.classList.remove("open");
+    });
+  });
+
+  window.addEventListener("popstate", routeFromHash);
+  routeFromHash();
+});
+
+</script>
+</body>
+</html>
